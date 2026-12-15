@@ -1,6 +1,5 @@
 package cl.navajas.barbershop.dao;
 
-import cl.navajas.barbershop.model.EstadoServicio;
 import cl.navajas.barbershop.model.Servicio;
 import java.util.List;
 
@@ -15,7 +14,7 @@ public interface ServicioDAO {
 
     void actualizar(Servicio servicio);
 
-    void actualizarEstado(String codigo, EstadoServicio estado);
+    void actualizarEstado(String codigo, String estado);
 
     void eliminar(String codigo);
 }
