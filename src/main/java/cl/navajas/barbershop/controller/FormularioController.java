@@ -32,13 +32,13 @@ public class FormularioController {
     @FXML private TextField txtTelefono;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private Pane panelCorte;
-    @FXML private ComboBox<ServicioCorte.EstiloCorte> cmbEstilo;
+    @FXML private ComboBox<String> cmbEstilo;
     @FXML private CheckBox chkLavado;
-    @FXML private ComboBox<ServicioCorte.Adicional> cmbAdicional;
+    @FXML private ComboBox<String> cmbAdicional;
     @FXML private Pane panelDetalle;
-    @FXML private ComboBox<ServicioDetalle.TipoDetalle> cmbTipoDetalle;
+    @FXML private ComboBox<String> cmbTipoDetalle;
     @FXML private Pane panelExtra;
-    @FXML private ComboBox<ServicioExtra.ConceptoExtra> cmbConcepto;
+    @FXML private ComboBox<String> cmbConcepto;
     @FXML private TextField txtCantidad;
     @FXML private ImageView imgFoto;
 
