@@ -11,7 +11,7 @@ public class ServicioCorte extends Servicio {
     public enum EstiloCorte { Clasico, Fade, Escolar }
 
     // toString() es lo que ve el usuario; name() es lo que se guarda en la base de datos
-    public enum Adicional {
+    public enum  Adicional {
         Ninguno("Solo corte"),
         Barba("Corte + barba"),
         Cejas("Corte + cejas");
