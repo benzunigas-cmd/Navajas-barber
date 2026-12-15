@@ -1,26 +1,33 @@
 package cl.navajas.barbershop.model;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Barba, cejas o visos, sin corte. Cada uno tiene un precio fijo.
  */
 public class ServicioDetalle extends Servicio {
 
-    public enum TipoDetalle { Barba, Cejas, Visos }
+    public static final String BARBA = "Barba";
+    public static final String CEJAS = "Cejas";
+    public static final String VISOS = "Visos";
 
-    private TipoDetalle tipoDetalle;
+    // Lista cerrada de tipos de detalle
+    public static final List<String> TIPOS = Arrays.asList(BARBA, CEJAS, VISOS);
+
+    private String tipoDetalle;
 
     // Servicio nuevo
     public ServicioDetalle(String codigo, Cliente cliente,
-                           TipoDetalle tipoDetalle) {
+                           String tipoDetalle) {
         super(codigo, cliente);
         setTipoDetalle(tipoDetalle);
     }
 
     // Servicio leído desde la base de datos
-    public ServicioDetalle(String codigo, Cliente cliente, LocalDateTime fechaHora, EstadoServicio estado,
-                           TipoDetalle tipoDetalle) {
+    public ServicioDetalle(String codigo, Cliente cliente, LocalDateTime fechaHora, String estado,
+                           String tipoDetalle) {
         super(codigo, cliente, fechaHora, estado);
         setTipoDetalle(tipoDetalle);
     }
@@ -28,11 +35,11 @@ public class ServicioDetalle extends Servicio {
     @Override
     public int calcularMonto() {
         switch (tipoDetalle) {
-            case Barba:
+            case BARBA:
                 return 5000;
-            case Cejas:
+            case CEJAS:
                 return 3000;
-            case Visos:
+            case VISOS:
                 return 28000;
             default:
                 throw new IllegalStateException("Tipo de detalle sin precio.");
@@ -46,15 +53,15 @@ public class ServicioDetalle extends Servicio {
 
     @Override
     public String getDescripcion() {
-        return tipoDetalle.name();
-    }
-
-    public TipoDetalle getTipoDetalle() {
         return tipoDetalle;
     }
 
-    public void setTipoDetalle(TipoDetalle tipoDetalle) {
-        if (tipoDetalle == null) {
+    public String getTipoDetalle() {
+        return tipoDetalle;
+    }
+
+    public void setTipoDetalle(String tipoDetalle) {
+        if (tipoDetalle == null || !TIPOS.contains(tipoDetalle)) {
             throw new IllegalArgumentException("Debe seleccionar el tipo de detalle.");
         }
         this.tipoDetalle = tipoDetalle;
