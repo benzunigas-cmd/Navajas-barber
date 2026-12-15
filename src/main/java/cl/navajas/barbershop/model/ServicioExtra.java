@@ -1,28 +1,34 @@
 package cl.navajas.barbershop.model;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Consumo en el local: café o bebida (de 1 a 10 unidades).
  */
 public class ServicioExtra extends Servicio {
 
-    public enum ConceptoExtra { Cafe, Bebida }
+    public static final String CAFE = "Cafe";
+    public static final String BEBIDA = "Bebida";
 
-    private ConceptoExtra conceptoExtra;
+    // Lista cerrada de conceptos
+    public static final List<String> CONCEPTOS = Arrays.asList(CAFE, BEBIDA);
+
+    private String conceptoExtra;
     private int cantidad;
 
     // Servicio nuevo
     public ServicioExtra(String codigo, Cliente cliente,
-                         ConceptoExtra conceptoExtra, int cantidad) {
+                         String conceptoExtra, int cantidad) {
         super(codigo, cliente);
         setConceptoExtra(conceptoExtra);
         setCantidad(cantidad);
     }
 
     // Servicio leído desde la base de datos
-    public ServicioExtra(String codigo, Cliente cliente, LocalDateTime fechaHora, EstadoServicio estado,
-                         ConceptoExtra conceptoExtra, int cantidad) {
+    public ServicioExtra(String codigo, Cliente cliente, LocalDateTime fechaHora, String estado,
+                         String conceptoExtra, int cantidad) {
         super(codigo, cliente, fechaHora, estado);
         setConceptoExtra(conceptoExtra);
         setCantidad(cantidad);
@@ -31,9 +37,9 @@ public class ServicioExtra extends Servicio {
     @Override
     public int calcularMonto() {
         switch (conceptoExtra) {
-            case Cafe:
+            case CAFE:
                 return 1500 * cantidad;
-            case Bebida:
+            case BEBIDA:
                 return 2000 * cantidad;
             default:
                 throw new IllegalStateException("Concepto sin precio.");
@@ -50,12 +56,12 @@ public class ServicioExtra extends Servicio {
         return conceptoExtra + " x " + cantidad;
     }
 
-    public ConceptoExtra getConceptoExtra() {
+    public String getConceptoExtra() {
         return conceptoExtra;
     }
 
-    public void setConceptoExtra(ConceptoExtra conceptoExtra) {
-        if (conceptoExtra == null) {
+    public void setConceptoExtra(String conceptoExtra) {
+        if (conceptoExtra == null || !CONCEPTOS.contains(conceptoExtra)) {
             throw new IllegalArgumentException("Debe seleccionar café o bebida.");
         }
         this.conceptoExtra = conceptoExtra;
