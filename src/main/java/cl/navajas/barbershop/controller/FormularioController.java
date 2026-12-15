@@ -51,11 +51,12 @@ public class FormularioController {
     private void initialize() {
         cmbTipo.getItems().addAll("Corte", "Detalle", "Extra");
         cmbTipo.setConverter(new NombresTipo());
-        cmbEstilo.getItems().addAll(ServicioCorte.EstiloCorte.values());
-        cmbAdicional.getItems().addAll(ServicioCorte.Adicional.values());
-        cmbAdicional.setValue(ServicioCorte.Adicional.Ninguno);
-        cmbTipoDetalle.getItems().addAll(ServicioDetalle.TipoDetalle.values());
-        cmbConcepto.getItems().addAll(ServicioExtra.ConceptoExtra.values());
+        cmbEstilo.getItems().addAll(ServicioCorte.ESTILOS);
+        cmbAdicional.getItems().addAll(ServicioCorte.ADICIONALES);
+        cmbAdicional.setConverter(new NombresAdicional());
+        cmbAdicional.setValue(ServicioCorte.NINGUNO);
+        cmbTipoDetalle.getItems().addAll(ServicioDetalle.TIPOS);
+        cmbConcepto.getItems().addAll(ServicioExtra.CONCEPTOS);
         cambiarTipo();
         cambiarCliente();
     }
