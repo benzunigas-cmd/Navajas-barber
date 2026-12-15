@@ -10,7 +10,7 @@ public enum EstadoServicio {
     Cobrado;
 
     // Devuelve el estado que sigue. No se pueden saltar ni devolver estados.
-    public EstadoServicio siguiente() {
+    public EstadoServicio siguiente()  {
         switch (this) {
             case Registrado:
                 return En_Atencion;
