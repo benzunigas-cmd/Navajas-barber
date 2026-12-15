@@ -2,7 +2,6 @@ package cl.navajas.barbershop.dao;
 
 import cl.navajas.barbershop.exception.PersistenciaException;
 import cl.navajas.barbershop.model.Cliente;
-import cl.navajas.barbershop.model.EstadoServicio;
 import cl.navajas.barbershop.model.Servicio;
 import cl.navajas.barbershop.model.ServicioCorte;
 import cl.navajas.barbershop.model.ServicioDetalle;
@@ -55,23 +54,23 @@ public class ServicioDAOSQLite implements ServicioDAO {
                 rs.getString("nombre"), rs.getString("telefono"));
         String codigo = rs.getString("codigo");
         LocalDateTime fechaHora = LocalDateTime.parse(rs.getString("fecha_hora"));
-        EstadoServicio estado = EstadoServicio.valueOf(rs.getString("estado"));
+        String estado = rs.getString("estado");
 
         Servicio servicio;
         switch (rs.getString("tipo")) {
             case "Corte":
                 servicio = new ServicioCorte(codigo, cliente, fechaHora, estado,
-                        ServicioCorte.EstiloCorte.valueOf(rs.getString("estilo_corte")),
+                        rs.getString("estilo_corte"),
                         rs.getBoolean("incluye_lavado"),
-                        ServicioCorte.Adicional.valueOf(rs.getString("adicional")));
+                        rs.getString("adicional"));
                 break;
             case "Detalle":
                 servicio = new ServicioDetalle(codigo, cliente, fechaHora, estado,
-                        ServicioDetalle.TipoDetalle.valueOf(rs.getString("tipo_detalle")));
+                        rs.getString("tipo_detalle"));
                 break;
             case "Extra":
                 servicio = new ServicioExtra(codigo, cliente, fechaHora, estado,
-                        ServicioExtra.ConceptoExtra.valueOf(rs.getString("concepto_extra")),
+                        rs.getString("concepto_extra"),
                         rs.getInt("cantidad"));
                 break;
             default:
@@ -97,7 +96,7 @@ public class ServicioDAOSQLite implements ServicioDAO {
                 ps.setInt(2, idCliente);
                 ps.setString(3, servicio.getTipoServicio());
                 ps.setString(4, servicio.getFechaHora().toString());
-                ps.setString(5, servicio.getEstado().name());
+                ps.setString(5, servicio.getEstado());
                 ps.setBytes(6, servicio.getImagen());
                 verificarUnaFila(ps.executeUpdate());
             }
@@ -155,11 +154,11 @@ public class ServicioDAOSQLite implements ServicioDAO {
     }
 
     @Override
-    public void actualizarEstado(String codigo, EstadoServicio estado) {
+    public void actualizarEstado(String codigo, String estado) {
         String sql = "UPDATE servicios SET estado = ? WHERE codigo = ?";
         try (Connection conexion = ConexionBD.obtener();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, estado.name());
+            ps.setString(1, estado);
             ps.setString(2, codigo);
             verificarUnaFila(ps.executeUpdate());
         } catch (SQLException e) {
@@ -206,9 +205,9 @@ public class ServicioDAOSQLite implements ServicioDAO {
             String sql = "INSERT INTO servicio_corte (codigo, estilo_corte, incluye_lavado, adicional) VALUES (?, ?, ?, ?)";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
                 ps.setString(1, corte.getCodigo());
-                ps.setString(2, corte.getEstiloCorte().name());
+                ps.setString(2, corte.getEstiloCorte());
                 ps.setBoolean(3, corte.isIncluyeLavado());
-                ps.setString(4, corte.getAdicional().name());
+                ps.setString(4, corte.getAdicional());
                 verificarUnaFila(ps.executeUpdate());
             }
         } else if (servicio instanceof ServicioDetalle) {
@@ -216,7 +215,7 @@ public class ServicioDAOSQLite implements ServicioDAO {
             String sql = "INSERT INTO servicio_detalle (codigo, tipo_detalle) VALUES (?, ?)";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
                 ps.setString(1, detalle.getCodigo());
-                ps.setString(2, detalle.getTipoDetalle().name());
+                ps.setString(2, detalle.getTipoDetalle());
                 verificarUnaFila(ps.executeUpdate());
             }
         } else if (servicio instanceof ServicioExtra) {
@@ -224,7 +223,7 @@ public class ServicioDAOSQLite implements ServicioDAO {
             String sql = "INSERT INTO servicio_extra (codigo, concepto_extra, cantidad) VALUES (?, ?, ?)";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
                 ps.setString(1, extra.getCodigo());
-                ps.setString(2, extra.getConceptoExtra().name());
+                ps.setString(2, extra.getConceptoExtra());
                 ps.setInt(3, extra.getCantidad());
                 verificarUnaFila(ps.executeUpdate());
             }
@@ -236,9 +235,9 @@ public class ServicioDAOSQLite implements ServicioDAO {
             ServicioCorte corte = (ServicioCorte) servicio;
             String sql = "UPDATE servicio_corte SET estilo_corte = ?, incluye_lavado = ?, adicional = ? WHERE codigo = ?";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setString(1, corte.getEstiloCorte().name());
+                ps.setString(1, corte.getEstiloCorte());
                 ps.setBoolean(2, corte.isIncluyeLavado());
-                ps.setString(3, corte.getAdicional().name());
+                ps.setString(3, corte.getAdicional());
                 ps.setString(4, corte.getCodigo());
                 verificarUnaFila(ps.executeUpdate());
             }
@@ -246,7 +245,7 @@ public class ServicioDAOSQLite implements ServicioDAO {
             ServicioDetalle detalle = (ServicioDetalle) servicio;
             String sql = "UPDATE servicio_detalle SET tipo_detalle = ? WHERE codigo = ?";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setString(1, detalle.getTipoDetalle().name());
+                ps.setString(1, detalle.getTipoDetalle());
                 ps.setString(2, detalle.getCodigo());
                 verificarUnaFila(ps.executeUpdate());
             }
@@ -254,7 +253,7 @@ public class ServicioDAOSQLite implements ServicioDAO {
             ServicioExtra extra = (ServicioExtra) servicio;
             String sql = "UPDATE servicio_extra SET concepto_extra = ?, cantidad = ? WHERE codigo = ?";
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setString(1, extra.getConceptoExtra().name());
+                ps.setString(1, extra.getConceptoExtra());
                 ps.setInt(2, extra.getCantidad());
                 ps.setString(3, extra.getCodigo());
                 verificarUnaFila(ps.executeUpdate());
