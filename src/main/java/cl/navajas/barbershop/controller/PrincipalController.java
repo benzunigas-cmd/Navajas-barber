@@ -45,7 +45,7 @@ public class PrincipalController {
     @FXML private TableColumn<Servicio, String> colTipo;
     @FXML private TableColumn<Servicio, String> colDetalle;
     @FXML private TableColumn<Servicio, Cliente> colCliente;
-    @FXML private TableColumn<Servicio, EstadoServicio> colEstado;
+    @FXML private TableColumn<Servicio, String> colEstado;
     @FXML private TableColumn<Servicio, Integer> colMonto;
     @FXML private ImageView imgVista;
     @FXML private Label lblVista;
@@ -107,7 +107,7 @@ public class PrincipalController {
                         super.updateItem(servicio, vacia);
                         getStyleClass().removeAll("Registrado", "En_Atencion", "Listo_Cobro", "Cobrado");
                         if (!vacia && servicio != null) {
-                            getStyleClass().add(servicio.getEstado().name());
+                            getStyleClass().add(servicio.getEstado());
                         }
                     }
                 };
@@ -139,7 +139,7 @@ public class PrincipalController {
     }
 
     private void mostrarSeleccion(Servicio servicio) {
-        boolean bloqueado = servicio == null || servicio.getEstado() == EstadoServicio.Cobrado;
+        boolean bloqueado = servicio == null || EstadoServicio.COBRADO.equals(servicio.getEstado());
         btnAvanzar.setDisable(bloqueado);
         btnEditar.setDisable(bloqueado);
         btnEliminar.setDisable(bloqueado);
@@ -205,8 +205,8 @@ public class PrincipalController {
         if (seleccionado == null) {
             return;
         }
-        EstadoServicio siguiente = seleccionado.getEstado().siguiente();
-        if (siguiente == EstadoServicio.Cobrado && !Mensajes.confirmar(
+        String siguiente = EstadoServicio.siguiente(seleccionado.getEstado());
+        if (siguiente.equals(EstadoServicio.COBRADO) && !Mensajes.confirmar(
                 "¿Cobrar " + pesos(seleccionado.calcularMonto()) + "? Después no se podrá modificar.")) {
             return;
         }
