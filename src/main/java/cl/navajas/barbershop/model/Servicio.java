@@ -22,13 +22,17 @@ public abstract class Servicio implements CobroCalculable {
     }
 
     // Para reconstruir un servicio leído desde la base de datos
-    public Servicio(String codigo, Cliente cliente, LocalDateTime fechaHora, EstadoServicio estado) {
+   public Servicio(String codigo, Cliente cliente, LocalDateTime fechaHora, String estado) {
         if (codigo == null || !codigo.matches("^SRV-\\d{3}$")) {
             throw new IllegalArgumentException("El código debe tener el formato SRV-### (ej: SRV-001).");
         }
         if (fechaHora == null || estado == null) {
             throw new IllegalArgumentException("La fecha y el estado son obligatorios.");
         }
+        if (!EstadoServicio.esValido(estado)) {
+            throw new IllegalArgumentException("El estado indicado no es válido.");
+        }
+        
         this.codigo = codigo;
         this.fechaHora = fechaHora;
         this.estado = estado;
@@ -36,8 +40,8 @@ public abstract class Servicio implements CobroCalculable {
     }
 
     // Única forma de cambiar el estado: avanzar al siguiente
-    public void avanzarEstado() {
-        estado = estado.siguiente();
+   public void avanzarEstado() {
+        estado = EstadoServicio.siguiente(estado);
     }
 
     // Permite que la tabla de JavaFX lea el monto (columna "monto")
