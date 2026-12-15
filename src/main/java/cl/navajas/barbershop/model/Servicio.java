@@ -87,7 +87,7 @@ public abstract class Servicio implements CobroCalculable {
         return fechaHora;
     }
 
-    public EstadoServicio getEstado() {
+    public String getEstado() {
         return estado;
     }
 }
