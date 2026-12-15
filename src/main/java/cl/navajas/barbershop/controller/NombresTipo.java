@@ -2,9 +2,6 @@ package cl.navajas.barbershop.controller;
 
 import javafx.util.StringConverter;
 
-/**
- * Muestra nombres más claros en las listas de tipos, sin cambiar el valor interno.
- */
 public class NombresTipo extends StringConverter<String> {
 
     @Override
@@ -20,7 +17,7 @@ public class NombresTipo extends StringConverter<String> {
             case "Extra":
                 return "Café o bebida";
             default:
-                return tipo;
+                return tippo;
         }
     }
 
