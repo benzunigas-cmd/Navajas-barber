@@ -10,15 +10,15 @@ public abstract class Servicio implements CobroCalculable {
 
     private final String codigo;            // final: no se puede editar
     private Cliente cliente;
-    private final LocalDateTime fechaHora;
-    private EstadoServicio estado;
+    rivate final LocalDateTime fechaHora;
+    private String estado;
     private byte[] imagen;                  // foto de referencia del servicio
 
     private static final int TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024;   // 2 MB
 
     // Para un servicio NUEVO: fecha actual y estado Registrado
     public Servicio(String codigo, Cliente cliente) {
-        this(codigo, cliente, LocalDateTime.now(), EstadoServicio.Registrado);
+        this(codigo, cliente, LocalDateTime.now(), EstadoServicio.REGISTRADO);
     }
 
     // Para reconstruir un servicio leído desde la base de datos
