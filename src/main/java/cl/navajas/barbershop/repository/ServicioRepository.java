@@ -67,7 +67,7 @@ public class ServicioRepository {
 
     public void avanzarEstado(String codigo) {
         Servicio servicio = obtenerModificable(codigo);
-        EstadoServicio nuevo = servicio.getEstado().siguiente();
+        String nuevo = EstadoServicio.siguiente(servicio.getEstado());
         servicioDAO.actualizarEstado(codigo, nuevo);   // primero la base de datos
         servicio.avanzarEstado();                      // y luego el objeto en memoria
     }
@@ -118,7 +118,7 @@ public class ServicioRepository {
     public int calcularTotal(LocalDate fecha, boolean cobrados) {
         int total = 0;
         for (Servicio servicio : servicios) {
-            boolean estaCobrado = servicio.getEstado() == EstadoServicio.Cobrado;
+            boolean estaCobrado = EstadoServicio.COBRADO.equals(servicio.getEstado());
             if (servicio.getFechaHora().toLocalDate().equals(fecha) && estaCobrado == cobrados) {
                 total += servicio.calcularMonto();
             }
@@ -147,7 +147,7 @@ public class ServicioRepository {
         if (servicio == null) {
             throw new IllegalArgumentException("No existe el servicio " + codigo + ".");
         }
-        if (servicio.getEstado() == EstadoServicio.Cobrado) {
+        if (EstadoServicio.COBRADO.equals(servicio.getEstado())) {
             throw new IllegalStateException("El servicio " + codigo + " ya está cobrado y no se puede modificar.");
         }
         return servicio;
