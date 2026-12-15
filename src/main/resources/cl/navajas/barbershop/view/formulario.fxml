@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" stylesheets="@estilos.css" styleClass="fondo" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.navajas.barbershop.controller.FormularioController">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox spacing="14">
+        <VBox spacing="8" styleClass="panel" prefWidth="300">
+            <Label text="Datos generales" styleClass="subtitulo"/>
+            <Label text="Código (SRV-###)"/>
+            <TextField fx:id="txtCodigo"/>
+            <Label text="Cliente registrado"/>
+            <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Seleccionar"/>
+            <CheckBox fx:id="chkNuevoCliente" text="Cliente nuevo" onAction="#cambiarCliente"/>
+            <VBox fx:id="panelCliente" spacing="6">
+                <TextField fx:id="txtRut" promptText="RUT: 12345678-9"/>
+                <TextField fx:id="txtNombre" promptText="Nombre"/>
+                <TextField fx:id="txtTelefono" promptText="Teléfono: 9 dígitos"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="8" styleClass="panel" prefWidth="260">
+            <Label text="Servicio" styleClass="subtitulo"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Tipo de servicio" onAction="#cambiarTipo"/>
+            <VBox fx:id="panelCorte" spacing="6">
+                <Label text="Corte"/>
+                <ComboBox fx:id="cmbEstilo" maxWidth="Infinity" promptText="Estilo"/>
+                <ComboBox fx:id="cmbAdicional" maxWidth="Infinity"/>
+                <CheckBox fx:id="chkLavado" text="Incluye lavado"/>
+            </VBox>
+            <VBox fx:id="panelDetalle" spacing="6">
+                <Label text="Barba, cejas o visos (sin corte)"/>
+                <ComboBox fx:id="cmbTipoDetalle" maxWidth="Infinity" promptText="Tipo de detalle"/>
+            </VBox>
+            <VBox fx:id="panelExtra" spacing="6">
+                <Label text="Café o bebida"/>
+                <ComboBox fx:id="cmbConcepto" maxWidth="Infinity" promptText="Café o bebida"/>
+                <TextField fx:id="txtCantidad" promptText="Cantidad (1 a 10)"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="8" styleClass="panel" prefWidth="210" alignment="TOP_CENTER">
+            <Label text="Imagen" styleClass="subtitulo"/>
+            <ImageView fx:id="imgFoto" fitWidth="180" fitHeight="180" preserveRatio="true"/>
+            <Button text="Elegir imagen..." onAction="#elegirImagen"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cerrar" cancelButton="true"/>
+        <Button text="Guardar" onAction="#guardar" styleClass="principal" defaultButton="true"/>
+    </HBox>
+</VBox>

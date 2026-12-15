@@ -1,0 +1,8 @@
+target/
+out/
+*.class
+.idea/
+*.iml
+instalador/salida/
+.DS_Store
+Thumbs.db

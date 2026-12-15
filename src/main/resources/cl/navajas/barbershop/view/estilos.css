@@ -1,0 +1,62 @@
+/* Tema poste de barbería: blanco, rojo y azul */
+.root {
+    -fx-base: #ffffff;
+    -fx-background: #f4f6fb;
+    -fx-control-inner-background: #ffffff;
+    -fx-accent: #0b3d91;
+    -fx-focus-color: #0b3d91;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+.fondo      { -fx-background-color: #f4f6fb; }
+.titulo     { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0b3d91; }
+.subtitulo  { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #c8102e; }
+.mensaje    { -fx-text-fill: #4b5570; }
+
+/* Franja diagonal roja, blanca y azul, como la del poste */
+.franja {
+    -fx-min-height: 10;
+    -fx-pref-height: 10;
+    -fx-background-color: linear-gradient(from 0px 0px to 22px 22px, repeat,
+        #c8102e 0%, #c8102e 25%, white 25%, white 50%,
+        #0b3d91 50%, #0b3d91 75%, white 75%, white 100%);
+}
+
+.indicador, .panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #0b3d91;
+    -fx-padding: 10 14;
+}
+.indicador .valor { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0b3d91; }
+.caja             { -fx-border-color: #c8102e; -fx-border-width: 2; }
+.caja .valor      { -fx-text-fill: #c8102e; }
+
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #0b3d91;
+    -fx-text-fill: #0b3d91;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.button.principal { -fx-background-color: #0b3d91; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.peligro   { -fx-background-color: #c8102e; -fx-border-color: #c8102e; -fx-text-fill: white; }
+
+.table-view .column-header, .table-view .filler { -fx-background-color: #0b3d91; }
+.table-view .column-header .label               { -fx-text-fill: white; }
+
+/* Color de cada fila según el estado del servicio */
+.table-row-cell             { -fx-background-color: #d5dbea, white; -fx-background-insets: 0, 0 0 1 0; }
+.table-row-cell .table-cell { -fx-text-fill: #172542; }
+.table-row-cell.En_Atencion { -fx-background-color: #d5dbea, #cfe0ff; }
+.table-row-cell.Listo_Cobro { -fx-background-color: #d5dbea, #ffd3d9; }
+.table-row-cell.Cobrado     { -fx-background-color: #d5dbea, #4a6fb5; }
+.table-row-cell.Cobrado .table-cell { -fx-text-fill: white; }
+/* Fila seleccionada: marco rojo, sin perder el color del estado */
+.table-row-cell:selected             { -fx-background-color: #c8102e, white;   -fx-background-insets: 0, 2; }
+.table-row-cell.En_Atencion:selected { -fx-background-color: #c8102e, #cfe0ff; -fx-background-insets: 0, 2; }
+.table-row-cell.Listo_Cobro:selected { -fx-background-color: #c8102e, #ffd3d9; -fx-background-insets: 0, 2; }
+.table-row-cell.Cobrado:selected     { -fx-background-color: #c8102e, #4a6fb5; -fx-background-insets: 0, 2; }

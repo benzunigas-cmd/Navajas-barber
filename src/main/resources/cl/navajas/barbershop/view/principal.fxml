@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@estilos.css" styleClass="fondo" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.navajas.barbershop.controller.PrincipalController">
+    <top>
+        <VBox spacing="12">
+            <padding><Insets top="16" right="16" bottom="12" left="16"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ImageView fitWidth="44" fitHeight="44" preserveRatio="true">
+                    <image><Image url="@img/pole.png"/></image>
+                </ImageView>
+                <Label text="NAVAJAS BARBERSHOP" styleClass="titulo"/>
+            </HBox>
+            <Region styleClass="franja"/>
+            <HBox spacing="12">
+                <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                    <Label text="Servicios registrados"/>
+                    <Label fx:id="lblCantidad" text="0" styleClass="valor"/>
+                </VBox>
+                <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                    <Label text="Suma total registrada"/>
+                    <Label fx:id="lblTotal" text="\$0" styleClass="valor"/>
+                </VBox>
+                <VBox styleClass="indicador, caja" HBox.hgrow="ALWAYS">
+                    <Label text="Caja de hoy (cobrado)"/>
+                    <Label fx:id="lblCaja" text="\$0" styleClass="valor"/>
+                </VBox>
+                <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
+                    <Label text="Pendiente de cobro hoy"/>
+                    <Label fx:id="lblPendiente" text="\$0" styleClass="valor"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, cliente o RUT..." onKeyReleased="#filtrar"
+                           HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" onAction="#filtrar" prefWidth="190"/>
+                <CheckBox fx:id="chkSoloHoy" text="Solo hoy" onAction="#filtrar"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="70"/>
+                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="160"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                <TableColumn fx:id="colMonto" text="Monto ($)" prefWidth="80"/>
+            </columns>
+            <placeholder><Label text="No hay servicios para mostrar"/></placeholder>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel" prefWidth="260">
+            <BorderPane.margin><Insets right="16" left="12"/></BorderPane.margin>
+            <Label text="Vista previa" styleClass="subtitulo"/>
+            <ImageView fx:id="imgVista" fitWidth="220" fitHeight="220" preserveRatio="true"/>
+            <Label fx:id="lblVista" wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+    </right>
+    <bottom>
+        <VBox spacing="8">
+            <padding><Insets top="12" right="16" bottom="10" left="16"/></padding>
+            <HBox spacing="10">
+                <Button text="+ Nuevo servicio" onAction="#nuevo" styleClass="principal"/>
+                <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#editar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="peligro"/>
+            </HBox>
+            <Label fx:id="lblMensaje" styleClass="mensaje"/>
+        </VBox>
+    </bottom>
+</BorderPane>
